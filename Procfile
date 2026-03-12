@@ -1,1 +1,1 @@
-web: python instagram_bot.py
+web: python social_media_bot.py

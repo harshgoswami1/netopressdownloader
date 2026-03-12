@@ -354,13 +354,20 @@ async def send_media_files(update: Update, file_paths: list, caption_prefix: str
             if path.suffix in ['.txt', '.json', '.xz']:
                 continue
             
-            # Send video or photo
+            # Send video, audio, or photo
             if path.suffix == '.mp4':
                 with open(file_path, 'rb') as video_file:
                     await update.message.reply_video(
                         video=video_file,
                         caption=f"{caption_prefix} - Highest Quality",
                         supports_streaming=True
+                    )
+                    files_sent += 1
+            elif path.suffix == '.mp3':
+                with open(file_path, 'rb') as audio_file:
+                    await update.message.reply_audio(
+                        audio=audio_file,
+                        caption=f"{caption_prefix}"
                     )
                     files_sent += 1
             elif path.suffix in ['.jpg', '.jpeg', '.png']:
